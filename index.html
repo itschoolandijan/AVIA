@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AVIA CITY — xalqaro parvozlarni qidirish va demo chipta bron qilish platformasi.">
+  <title>AVIA CITY — International Flights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-strip"><span class="pulse"></span><span data-i18n="demoBanner">DEMO PLATFORMASI — reyslar, bron va to‘lovlar haqiqiy emas</span></div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="AVIA CITY home"><span class="brand-mark">✈</span><span>AVIA<span>CITY</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="#home" data-i18n="navHome">Bosh sahifa</a><a href="#flights" data-i18n="navFlights">Parvozlar</a>
+      <a href="#destinations" data-i18n="navDestinations">Yo‘nalishlar</a><a href="#aircraft" data-i18n="navAircraft">Samolyotlar</a>
+      <a href="#airports" data-i18n="navAirports">Aeroportlar</a><a href="#status" data-i18n="navStatus">Flight Status</a>
+      <a href="#orders" data-i18n="navOrders">Buyurtmalarim</a>
+    </nav>
+    <div class="header-actions">
+      <select id="languageSelect" aria-label="Language"><option value="uz">🇺🇿 UZ</option><option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option></select>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-sky"></div><div class="hero-content">
+        <div class="eyebrow"><span></span><span data-i18n="heroEyebrow">DUNYO SIZNI KUTMOQDA</span></div>
+        <h1 data-i18n="heroTitle">Sayohatingiz<br><em>shu yerdan</em> boshlanadi.</h1>
+        <p data-i18n="heroText">Dunyoning eng go‘zal manzillariga qulay parvozlarni kashf eting.</p>
+        <a class="hero-link" href="#searchPanel" data-i18n="findFlight">Parvoz topish <span>↗</span></a>
+      </div>
+      <div class="plane-wrap" aria-hidden="true"><div class="plane-glow"></div><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=85" alt=""></div>
+      <div class="hero-bottom"><span>AVIA CITY / 2026</span><span>EXPLORE THE WORLD · FLY BEYOND</span></div>
+    </section>
+
+    <section class="search-section section" id="searchPanel">
+      <div class="section-heading"><div><span class="kicker" data-i18n="booking">REJALASHTIRISH</span><h2 data-i18n="searchTitle">Parvozingizni qidiring</h2></div><span class="demo-label">● DEMO DATA</span></div>
+      <div class="search-card">
+        <div class="trip-tabs"><label><input type="radio" name="tripType" value="round" checked><span data-i18n="roundTrip">Borib-qaytish</span></label><label><input type="radio" name="tripType" value="oneway"><span data-i18n="oneWay">Bir tomonlama</span></label></div>
+        <form id="searchForm" class="search-grid">
+          <label class="field"><span data-i18n="from">Qayerdan</span><select id="fromCity"><option value="Tashkent">Tashkent (TAS)</option><option>Istanbul</option><option>Dubai</option><option>London</option><option>Singapore</option><option>Paris</option></select></label>
+          <button type="button" class="swap-btn" id="swapCities" aria-label="Swap cities">⇄</button>
+          <label class="field"><span data-i18n="to">Qayerga</span><select id="toCity"><option>Istanbul</option><option>Dubai</option><option>London</option><option>New York</option><option>Seoul</option><option>Tokyo</option><option>Moscow</option><option>Paris</option><option>Doha</option><option>Kuala Lumpur</option><option>Rome</option></select></label>
+          <label class="field"><span data-i18n="departure">Uchish sanasi</span><input id="departDate" type="date" required></label>
+          <label class="field return-field"><span data-i18n="return">Qaytish sanasi</span><input id="returnDate" type="date"></label>
+          <label class="field"><span data-i18n="adults">Kattalar</span><select id="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="field"><span data-i18n="children">Bolalar</span><select id="children"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+          <label class="field"><span data-i18n="infants">Chaqaloqlar</span><select id="infants"><option>0</option><option>1</option><option>2</option></select></label>
+          <label class="field"><span data-i18n="cabin">Salon klassi</span><select id="cabin"><option value="Economy">Economy</option><option value="Business">Business</option><option value="First">First Class</option></select></label>
+          <button class="primary-btn search-btn" type="submit" data-i18n="searchFlights">Parvozlarni qidirish <span>→</span></button>
+        </form>
+        <p class="form-note" id="searchMessage" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section results-section" id="flights">
+      <div class="section-heading"><div><span class="kicker" data-i18n="curated">SIZ UCHUN TANLANDI</span><h2 data-i18n="flightSchedule">Mashhur parvozlar</h2></div><div class="filter-row"><select id="airlineFilter"><option value="">All airlines</option></select><select id="sortFlights"><option value="price">Price: low to high</option><option value="duration">Duration</option></select></div></div>
+      <div class="notice"><b>ⓘ</b> <span data-i18n="demoNotice">Quyidagi jadval o‘quv maqsadidagi demo ma’lumotlardan tuzilgan. Haqiqiy reys yoki mavjud joylarni bildirmaydi.</span></div>
+      <div id="flightResults" class="flight-list"></div>
+    </section>
+
+    <section class="section destinations-section" id="destinations">
+      <div class="section-heading"><div><span class="kicker">DISCOVER</span><h2 data-i18n="destTitle">Mashhur yo‘nalishlar</h2></div><p data-i18n="destSub">Keyingi sarguzashtingizni tanlang.</p></div>
+      <div class="destination-grid">
+        <article class="destination-card dest-istanbul"><span>01 / TURKEY</span><h3>Istanbul</h3><p>History meets the future</p><button data-destination="Istanbul" class="dest-pick">Explore ↗</button></article>
+        <article class="destination-card dest-dubai"><span>02 / UAE</span><h3>Dubai</h3><p>Beyond imagination</p><button data-destination="Dubai" class="dest-pick">Explore ↗</button></article>
+        <article class="destination-card dest-london"><span>03 / UK</span><h3>London</h3><p>A city of endless stories</p><button data-destination="London" class="dest-pick">Explore ↗</button></article>
+      </div>
+    </section>
+
+    <section class="section aircraft-section" id="aircraft">
+      <div class="section-heading"><div><span class="kicker">THE FLEET</span><h2 data-i18n="fleetTitle">Samolyotlar katalogi</h2></div><p data-i18n="fleetSub">Aviatsiya muhandisligining mashhur namunalari.</p></div>
+      <div class="aircraft-grid" id="aircraftGrid"></div>
+    </section>
+
+    <section class="section status-section" id="status">
+      <div class="status-copy"><span class="kicker">LIVE BOARD / DEMO</span><h2 data-i18n="statusTitle">Parvoz holatini tekshiring</h2><p data-i18n="statusText">Parvoz raqamini kiriting. Natijalar faqat demo jadvalga asoslangan.</p></div>
+      <form id="statusForm" class="status-form"><input id="statusNumber" placeholder="Masalan: AC204" aria-label="Flight number"><button class="primary-btn" data-i18n="checkStatus">Tekshirish →</button><p id="statusResult" aria-live="polite"></p></form>
+    </section>
+
+    <section class="section airports-section" id="airports">
+      <div class="section-heading"><div><span class="kicker">GLOBAL NETWORK</span><h2 data-i18n="airportTitle">Jahon aeroportlari</h2></div></div>
+      <div class="airport-grid" id="airportGrid"></div>
+    </section>
+
+    <section class="section orders-section" id="orders">
+      <div class="section-heading"><div><span class="kicker">YOUR JOURNEY</span><h2 data-i18n="ordersTitle">Buyurtmalarim</h2></div></div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">✈</span><span>AVIA<span>CITY</span></span></a><p data-i18n="footerText">Dunyo bo‘ylab sayohatni rejalashtirish uchun zamonaviy demo platforma.</p><div class="footer-links"><a href="#flights" data-i18n="navFlights">Parvozlar</a><a href="#aircraft" data-i18n="navAircraft">Samolyotlar</a><a href="#airports" data-i18n="navAirports">Aeroportlar</a><a href="#orders" data-i18n="navOrders">Buyurtmalarim</a></div></div><div class="footer-bottom"><span>© 2026 AVIA CITY. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></span><span>MADE FOR EXPLORERS ✦ DEMO ONLY</span></div></footer>
+
+  <dialog id="bookingDialog" class="modal"><form id="bookingForm" method="dialog" class="modal-content"><button type="button" class="modal-close" id="closeBooking">×</button><span class="kicker">AVIA CITY / DEMO BOOKING</span><h2 data-i18n="passengerDetails">Yo‘lovchi ma’lumotlari</h2><div id="bookingFlightSummary" class="booking-summary"></div>
+    <div class="passenger-grid">
+      <label class="field"><span data-i18n="firstName">Ism</span><input id="firstName" required maxlength="40"></label><label class="field"><span data-i18n="lastName">Familiya</span><input id="lastName" required maxlength="40"></label>
+      <label class="field"><span data-i18n="birthDate">Tug‘ilgan sana</span><input id="birthDate" type="date" required></label><label class="field"><span data-i18n="phone">Telefon</span><input id="phone" type="tel" placeholder="+998 90 000 00 00" required></label>
+      <label class="field"><span data-i18n="email">Elektron pochta</span><input id="email" type="email" required></label><label class="field"><span data-i18n="passport">Pasport (demo)</span><input id="passport" placeholder="AA0000000" required></label>
+    </div>
+    <div class="booking-options"><label class="field"><span data-i18n="seat">O‘rindiq</span><div id="seatMap" class="seat-map"></div><small id="seatHint">1 passenger · choose 1 seat</small></label>
+      <label class="field"><span data-i18n="baggage">Bagaj</span><select id="baggage"><option value="0">Cabin only — included</option><option value="35">20 kg — +$35</option><option value="60">30 kg — +$60</option></select></label>
+      <label class="field"><span data-i18n="meal">Ovqatlanish</span><select id="meal"><option value="0">Standard — included</option><option value="12">Vegetarian — +$12</option><option value="18">Premium — +$18</option></select></label>
+    </div>
+    <div class="price-line"><span data-i18n="total">Jami demo narx</span><strong id="totalPrice">$0</strong></div>
+    <p class="notice small-notice">Bu forma faqat namoyish uchun. Haqiqiy pasport ma’lumotlarini kiritmang va to‘lov amalga oshirilmaydi.</p>
+    <button type="submit" class="primary-btn confirm-btn" data-i18n="confirmBooking">Demo buyurtmani tasdiqlash →</button>
+  </form></dialog>
+
+  <dialog id="ticketDialog" class="modal ticket-modal"><div class="modal-content"><button type="button" class="modal-close" id="closeTicket">×</button><div id="ticketContent"></div><div class="ticket-actions"><button class="primary-btn" id="printTicket" data-i18n="savePdf">PDF sifatida saqlash</button><button class="secondary-btn" id="ticketDone" data-i18n="close">Yopish</button></div></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
